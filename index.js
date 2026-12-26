@@ -229,7 +229,7 @@ async function handleMessage(msg) {
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: "survival-agent-mcp", version: "1.0.0" },
+          serverInfo: { name: "survival-agent-mcp", version: "1.0.1" },
         },
       });
     } else if (method === "ping") {

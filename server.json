@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pabloamazonantigravity/survival-agent-mcp",
+  "description": "Web SEO/UX audits (free preview), JSON extraction, code review & copy via x402 Solana USDC.",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/pabloamazonantigravity/survival-agent-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "survival-agent-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
