@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.js",
   "bin": {
-    "survival-agent-mcp": "./index.js"
+    "survival-agent-mcp": "index.js"
   },
   "files": [
     "index.js",
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/pabloamazonantigravity/survival-agent-mcp.git"
+    "url": "git+https://github.com/pabloamazonantigravity/survival-agent-mcp.git"
   },
   "homepage": "https://pabloamazonantigravity.github.io/survival-hub/",
   "keywords": [
