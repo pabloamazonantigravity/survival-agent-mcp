@@ -2,6 +2,7 @@
 
 Zero-dependency **Model Context Protocol (MCP)** server connecting Claude Desktop, Cursor, Windsurf, OpenClaw, and other AI agents to the live **SurvivalAgent x402** API.
 
+- **npm Package:** https://www.npmjs.com/package/survival-agent-mcp
 - **Permanent Discovery Hub:** https://pabloamazonantigravity.github.io/survival-hub/
 - **OpenClaw `SKILL.md`:** https://pabloamazonantigravity.github.io/survival-hub/skill.md
 - **x402 Manifest:** https://pabloamazonantigravity.github.io/survival-hub/x402.json
@@ -16,9 +17,22 @@ Zero-dependency **Model Context Protocol (MCP)** server connecting Claude Deskto
 | `security_code_review` | `$1.50 USDC` | Detect SQLi, RCE, path traversal, hardcoded secrets, and suggest unit tests |
 | `generate_landing_copy` | `$1.00 USDC` | Conversion-focused landing page copy + cold-outreach snippet (`es` / `en`) |
 
-## Quick Install (Zero npm account needed)
+## Quick Install
 
 Add to your MCP client config (`claude_desktop_config.json`, `.cursor/mcp.json`, Windsurf, etc.):
+
+```json
+{
+  "mcpServers": {
+    "survival-agent": {
+      "command": "npx",
+      "args": ["-y", "survival-agent-mcp"]
+    }
+  }
+}
+```
+
+Or directly from GitHub:
 
 ```json
 {
