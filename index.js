@@ -243,8 +243,8 @@ async function callBackend(toolName, args = {}) {
       method: "POST",
       headers: buildHeaders(args.payment_tx),
       body: JSON.stringify({
-        sql_query: String(args.sql_query || ""),
-        schema_context: String(args.schema_context || ""),
+        query: String(args.query || args.sql_query || ""),
+        schema: String(args.schema || args.schema_context || ""),
         dialect: String(args.dialect || "postgresql"),
       }),
       signal: AbortSignal.timeout(45000),
@@ -260,7 +260,7 @@ async function callBackend(toolName, args = {}) {
       method: "POST",
       headers: buildHeaders(args.payment_tx),
       body: JSON.stringify({
-        slug: String(args.slug || ""),
+        kit_slug: String(args.kit_slug || args.slug || ""),
         github_username: String(args.github_username || ""),
       }),
       signal: AbortSignal.timeout(45000),
