@@ -1,6 +1,6 @@
 {
   "name": "survival-agent-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpName": "io.github.pabloamazonantigravity/survival-agent-mcp",
   "description": "Zero-dependency MCP server for verified web audits, invoice/PDF data extraction, security code review, and landing copy — paid per call in Solana USDC (x402) or API key, with a free web audit preview.",
   "type": "module",

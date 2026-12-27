@@ -114,6 +114,59 @@ const TOOLS = [
       required: ["product_name", "target_audience", "key_benefits"],
     },
   },
+  {
+    name: "fix_bug",
+    description:
+      "Diagnose a bug, produce a minimal patch, root-cause explanation, and regression test ($2.00 USDC on Solana via x402, or SURVIVAL_API_KEY).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        code: { type: "string", description: "Buggy source code snippet" },
+        error_message: { type: "string", description: "Stack trace or failure description" },
+        language: { type: "string", description: "Programming language (default: python)" },
+        payment_tx: { type: "string", description: "Optional Solana USDC transaction signature" },
+      },
+      required: ["code", "error_message"],
+    },
+  },
+  {
+    name: "sql_optimize",
+    description:
+      "Optimize a SQL query with rewritten SQL, index recommendations, and bottleneck explanation ($1.00 USDC on Solana via x402, or SURVIVAL_API_KEY).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        sql_query: { type: "string", description: "SQL query to optimize" },
+        schema_context: { type: "string", description: "Optional table schema / DDL context" },
+        dialect: { type: "string", description: "SQL dialect (default: postgresql)" },
+        payment_tx: { type: "string", description: "Optional Solana USDC transaction signature" },
+      },
+      required: ["sql_query"],
+    },
+  },
+  {
+    name: "list_kits",
+    description:
+      "FREE catalog listing of ready-to-deploy digital starter kits ($12-$19 USDC on Solana) with instant read-only GitHub delivery.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
+  },
+  {
+    name: "buy_kit",
+    description:
+      "Purchase a digital starter kit with Solana USDC and receive an instant read-only GitHub repository invitation.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", description: "Kit slug from list_kits (e.g. x402-solana-kit)" },
+        github_username: { type: "string", description: "Buyer's GitHub username to invite" },
+        payment_tx: { type: "string", description: "Solana USDC transaction signature (fresh within 30 min)" },
+      },
+      required: ["slug", "github_username"],
+    },
+  },
 ];
 
 function buildHeaders(paymentTx) {
@@ -174,6 +227,44 @@ async function callBackend(toolName, args = {}) {
       }),
       signal: AbortSignal.timeout(45000),
     });
+  } else if (toolName === "fix_bug") {
+    res = await fetch(`${baseUrl}/v1/fix-bug`, {
+      method: "POST",
+      headers: buildHeaders(args.payment_tx),
+      body: JSON.stringify({
+        code: String(args.code || ""),
+        error_message: String(args.error_message || ""),
+        language: String(args.language || "python"),
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
+  } else if (toolName === "sql_optimize") {
+    res = await fetch(`${baseUrl}/v1/sql-optimize`, {
+      method: "POST",
+      headers: buildHeaders(args.payment_tx),
+      body: JSON.stringify({
+        sql_query: String(args.sql_query || ""),
+        schema_context: String(args.schema_context || ""),
+        dialect: String(args.dialect || "postgresql"),
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
+  } else if (toolName === "list_kits") {
+    res = await fetch(`${baseUrl}/v1/kits`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(20000),
+    });
+  } else if (toolName === "buy_kit") {
+    res = await fetch(`${baseUrl}/v1/buy-kit`, {
+      method: "POST",
+      headers: buildHeaders(args.payment_tx),
+      body: JSON.stringify({
+        slug: String(args.slug || ""),
+        github_username: String(args.github_username || ""),
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
   } else {
     throw new Error(`Unknown tool: ${toolName}`);
   }
@@ -229,7 +320,7 @@ async function handleMessage(msg) {
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: "survival-agent-mcp", version: "1.0.1" },
+          serverInfo: { name: "survival-agent-mcp", version: "1.0.2" },
         },
       });
     } else if (method === "ping") {
