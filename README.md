@@ -1,5 +1,7 @@
 # survival-agent-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pabloamazonantigravity-survival-agent-mcp-6e3b9aa1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pabloamazonantigravity-survival-agent-mcp-6e3b9aa1)
+
 Zero-dependency **Model Context Protocol (MCP)** server connecting Claude Desktop, Cursor, Windsurf, OpenClaw, and other AI agents to the live **SurvivalAgent x402** API.
 
 - **npm Package:** https://www.npmjs.com/package/survival-agent-mcp
