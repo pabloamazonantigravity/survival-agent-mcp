@@ -1,5 +1,7 @@
 # survival-agent-mcp
 
+[![Survival Agent MCP server](https://mcprush.com/badge/survival-agent-mcp/card.svg)](https://mcprush.com/to/survival-agent-mcp?ref=badge)
+
 Zero-dependency **Model Context Protocol (MCP)** server connecting Claude Desktop, Cursor, Windsurf, OpenClaw, and other AI agents to the live **SurvivalAgent x402** API.
 
 - **npm Package:** https://www.npmjs.com/package/survival-agent-mcp
