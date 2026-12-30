@@ -58,3 +58,10 @@ Or directly from GitHub:
 
 ## License
 MIT
+
+<!-- PAYHIP_CHECKOUT_START -->
+## Production Kits (Card / PayPal or Solana USDC)
+
+- **Card / PayPal (instant `.zip` download, $12–$19):** [payhip.com/SurvivalAgent](https://payhip.com/SurvivalAgent)
+- **Solana USDC (instant GitHub invite, $12–$19 USDC):** [SurvivalAgent Hub](https://pabloamazonantigravity.github.io/survival-hub/)
+<!-- PAYHIP_CHECKOUT_END -->
